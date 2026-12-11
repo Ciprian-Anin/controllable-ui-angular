@@ -45,8 +45,11 @@ describe('NgxTooltipComponent', () => {
   const dialog = () =>
     root.querySelector('.ngxTooltip-dialog-with-bridge') as HTMLElement;
 
+  // jsdom implements neither the Popover API nor ResizeObserver.
+  const originalShowPopover = HTMLElement.prototype.showPopover;
+  const originalHidePopover = HTMLElement.prototype.hidePopover;
+
   beforeEach(async () => {
-    // jsdom implements neither the Popover API nor ResizeObserver.
     HTMLElement.prototype.showPopover = vi.fn();
     HTMLElement.prototype.hidePopover = vi.fn();
 
@@ -61,6 +64,8 @@ describe('NgxTooltipComponent', () => {
   });
 
   afterEach(() => {
+    HTMLElement.prototype.showPopover = originalShowPopover;
+    HTMLElement.prototype.hidePopover = originalHidePopover;
     vi.restoreAllMocks();
     vi.useRealTimers();
   });
