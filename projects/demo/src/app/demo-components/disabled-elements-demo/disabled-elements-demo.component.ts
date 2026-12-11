@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +9,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-disabled-elements-demo',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './disabled-elements-demo.component.html',
     styleUrl: './disabled-elements-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

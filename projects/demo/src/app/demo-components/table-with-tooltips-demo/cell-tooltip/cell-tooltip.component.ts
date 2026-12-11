@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,9 +11,8 @@ import { NgxTooltipComponent } from '@controllable-ui/ngx-tooltip';
 @Component({
     selector: 'app-cell-tooltip',
     imports: [
-        CommonModule,
-        NgxTooltipComponent
-    ],
+    NgxTooltipComponent
+],
     templateUrl: './cell-tooltip.component.html',
     styleUrl: './cell-tooltip.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

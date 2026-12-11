@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,7 +11,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-positioned-tooltip-with-long-content',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './positioned-tooltip-with-long-content.component.html',
     styleUrl: './positioned-tooltip-with-long-content.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,

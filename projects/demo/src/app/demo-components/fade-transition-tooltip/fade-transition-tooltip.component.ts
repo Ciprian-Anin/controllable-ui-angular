@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +10,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-fade-transition-tooltip',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './fade-transition-tooltip.component.html',
     styleUrl: './fade-transition-tooltip.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,

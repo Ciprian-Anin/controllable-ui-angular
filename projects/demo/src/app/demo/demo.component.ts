@@ -1,11 +1,10 @@
-import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 import { BasicTooltipComponent } from '../demo-components/basic-tooltip/basic-tooltip.component';
 
 @Component({
     selector: 'app-demo',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './demo.component.html',
     styleUrl: './demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

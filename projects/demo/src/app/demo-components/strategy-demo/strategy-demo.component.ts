@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-strategy-demo',
-    imports: [CommonModule, FormsModule, BasicTooltipComponent],
+    imports: [FormsModule, BasicTooltipComponent],
     templateUrl: './strategy-demo.component.html',
     styleUrl: './strategy-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

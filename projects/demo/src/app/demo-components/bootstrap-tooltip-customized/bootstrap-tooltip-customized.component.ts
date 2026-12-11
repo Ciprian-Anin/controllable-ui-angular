@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,7 +10,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-bootstrap-tooltip-customized',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './bootstrap-tooltip-customized.component.html',
     styleUrl: './bootstrap-tooltip-customized.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush,

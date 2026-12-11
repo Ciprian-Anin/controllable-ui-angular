@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +13,7 @@ import {
 
 @Component({
     selector: 'app-tooltip-with-distance-from-anchor',
-    imports: [CommonModule, FormsModule, BasicTooltipComponent],
+    imports: [FormsModule, BasicTooltipComponent],
     templateUrl: './tooltip-with-distance-from-anchor.component.html',
     styleUrl: './tooltip-with-distance-from-anchor.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

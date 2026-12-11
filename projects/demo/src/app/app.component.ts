@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, ElementRef, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
@@ -25,29 +24,26 @@ import { DemoComponent } from './demo/demo.component';
 @Component({
     selector: 'app-root',
     imports: [
-        // ANGULAR
-        RouterOutlet,
-        CommonModule,
-        MarkdownModule,
-        // CUSTOM COMPONENTS
-        TableWithTooltipsDemoComponent,
-        PositionedTooltipsComponent,
-        TooltipCornersSquareDemoComponent,
-        GridWithTooltipsDemoComponent,
-        BasicTooltipComponent,
-        DemoComponent,
-        TooltipWithArrowComponent,
-        TooltipWithDistanceFromAnchorComponent,
-        PositionedTooltipWithLongContentComponent,
-        CustomizationDemoComponent,
-        TriggersDemoComponent,
-        VariableWidthDemoComponent,
-        InteractiveDemoComponent,
-        DisabledElementsDemoComponent,
-        TransitionsDemoComponent,
-        ShowingAndHidingWithDelayDemoComponent,
-        StrategyDemoComponent,
-    ],
+    RouterOutlet,
+    MarkdownModule,
+    TableWithTooltipsDemoComponent,
+    PositionedTooltipsComponent,
+    TooltipCornersSquareDemoComponent,
+    GridWithTooltipsDemoComponent,
+    BasicTooltipComponent,
+    DemoComponent,
+    TooltipWithArrowComponent,
+    TooltipWithDistanceFromAnchorComponent,
+    PositionedTooltipWithLongContentComponent,
+    CustomizationDemoComponent,
+    TriggersDemoComponent,
+    VariableWidthDemoComponent,
+    InteractiveDemoComponent,
+    DisabledElementsDemoComponent,
+    TransitionsDemoComponent,
+    ShowingAndHidingWithDelayDemoComponent,
+    StrategyDemoComponent
+],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'
 })

@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +9,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-showing-and-hiding-with-delay-demo',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './showing-and-hiding-with-delay-demo.component.html',
     styleUrl: './showing-and-hiding-with-delay-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
