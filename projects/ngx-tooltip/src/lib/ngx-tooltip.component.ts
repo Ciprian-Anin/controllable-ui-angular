@@ -222,8 +222,8 @@ export class NgxTooltipComponent implements OnChanges {
     maxHeight: '',
     maxWidth: '',
   });
-  closeDialogTimeoutID = signal<NodeJS.Timeout | undefined>(undefined);
-  openDialogTimeoutID = signal<NodeJS.Timeout | undefined>(undefined);
+  closeDialogTimeoutID = signal<ReturnType<typeof setTimeout> | undefined>(undefined);
+  openDialogTimeoutID = signal<ReturnType<typeof setTimeout> | undefined>(undefined);
   dialogAnimationState = signal<'show' | 'hide' | 'initial'>('initial');
 
   constructor() {
