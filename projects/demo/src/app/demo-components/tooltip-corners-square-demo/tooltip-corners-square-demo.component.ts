@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -10,7 +9,7 @@ import { BasicTooltipComponent } from '../basic-tooltip/basic-tooltip.component'
 
 @Component({
     selector: 'app-tooltip-corners-square-demo',
-    imports: [CommonModule, BasicTooltipComponent],
+    imports: [BasicTooltipComponent],
     templateUrl: './tooltip-corners-square-demo.component.html',
     styleUrl: './tooltip-corners-square-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

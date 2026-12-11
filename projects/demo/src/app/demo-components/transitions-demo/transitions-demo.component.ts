@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,11 +12,10 @@ import { ZoomTransitionTooltipComponent } from '../zoom-transition-tooltip/zoom-
 @Component({
     selector: 'app-transitions-demo',
     imports: [
-        CommonModule,
-        BasicTooltipComponent,
-        FadeTransitionTooltipComponent,
-        ZoomTransitionTooltipComponent,
-    ],
+    BasicTooltipComponent,
+    FadeTransitionTooltipComponent,
+    ZoomTransitionTooltipComponent
+],
     templateUrl: './transitions-demo.component.html',
     styleUrl: './transitions-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

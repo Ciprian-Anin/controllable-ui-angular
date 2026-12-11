@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,10 +11,9 @@ import { NoWrappingWidthTooltipComponent } from '../no-wrapping-width-tooltip/no
 @Component({
     selector: 'app-variable-width-demo',
     imports: [
-        CommonModule,
-        BasicTooltipComponent,
-        NoWrappingWidthTooltipComponent,
-    ],
+    BasicTooltipComponent,
+    NoWrappingWidthTooltipComponent
+],
     templateUrl: './variable-width-demo.component.html',
     styleUrl: './variable-width-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush

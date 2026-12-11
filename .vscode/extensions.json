@@ -41,8 +41,6 @@
    ** Makes debugging much easier by automating
    ** the operation of writing meaningful log message.
    */
-    "chakrounanas.turbo-console-log",
-    // for testing
-    "lucono.karma-test-explorer"
+    "chakrounanas.turbo-console-log"
   ]
 }

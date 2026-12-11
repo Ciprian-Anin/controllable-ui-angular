@@ -81,7 +81,7 @@
     >
       <div class="ngxTooltip-animated-inner-dialog-with-bridge">
         <div
-          class="ngxTooltip-tooltip tooltipClass"
+          class="ngxTooltip-tooltip {{ tooltipClass() }}"
           [ngStyle]="{
             'max-height':
               dialogPositionStyle().maxHeight !== ''

@@ -5,7 +5,9 @@ import {
   computed,
   effect,
   ElementRef,
+  inject,
   input,
+  NgZone,
   OnChanges,
   output,
   signal,
@@ -22,11 +24,9 @@ import {
   getDialogAvailablePositionConsideringKeepingCurrentPlacement,
 } from './utils/availablePosition.utils';
 import { getDialogPositionStyle } from './utils/positionStyle.utils';
-import {
-  generateRandomNumber,
-  getScrollableContainer,
-  nextTickRender,
-} from './utils/utils';
+import { getScrollableContainer, nextTickRender } from './utils/utils';
+
+let nextTooltipId = 0;
 
 export const defaultOrderOfPlacementsToBeTried: {
   [key in Placement]: [
@@ -188,7 +188,9 @@ export class NgxTooltipComponent implements OnChanges {
   onOpen$ = output();
   onClose$ = output();
 
-  tooltipId = generateRandomNumber();
+  tooltipId = `ngx-tooltip-${nextTooltipId++}`;
+
+  private readonly ngZone = inject(NgZone);
 
   relativeElementRef = viewChild<ElementRef>('relativeElementRef');
   dialogWithBridgeRef = viewChild<ElementRef>('dialogWithBridgeRef');
@@ -222,8 +224,12 @@ export class NgxTooltipComponent implements OnChanges {
     maxHeight: '',
     maxWidth: '',
   });
-  closeDialogTimeoutID = signal<NodeJS.Timeout | undefined>(undefined);
-  openDialogTimeoutID = signal<NodeJS.Timeout | undefined>(undefined);
+  closeDialogTimeoutID = signal<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
+  openDialogTimeoutID = signal<ReturnType<typeof setTimeout> | undefined>(
+    undefined
+  );
   dialogAnimationState = signal<'show' | 'hide' | 'initial'>('initial');
 
   constructor() {
@@ -446,8 +452,12 @@ export class NgxTooltipComponent implements OnChanges {
             // * (at this moment we don't have the dialog sizes,
             // * and it is not positioned on requested/available placement)
 
-            const positionDialogAndMakeItVisible = new ResizeObserver(
-              async () => {
+            // zone.js does not patch ResizeObserver: re-enter the zone so that
+            // zone-based apps (Angular 17 has no signal-driven scheduling outside
+            // the zone) run change detection after the dialog is positioned.
+            // In zoneless apps NgZone is a no-op and the callback runs as is.
+            const positionDialogAndMakeItVisible = new ResizeObserver(() =>
+              this.ngZone.run(async () => {
                 await this.positionDialog();
                 await this.positionDialog(); // call a second time to make sure that the size of dialog is computed properly
                 // (the first time when we call positionDialog the browser doesn't compute the height/width of dialog properly)
@@ -463,7 +473,7 @@ export class NgxTooltipComponent implements OnChanges {
                 this.dialogAnimationState.set('show');
 
                 positionDialogAndMakeItVisible.disconnect();
-              }
+              })
             );
 
             if (this.dialogRef()) {

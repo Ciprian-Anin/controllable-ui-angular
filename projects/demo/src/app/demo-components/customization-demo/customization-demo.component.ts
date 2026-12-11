@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,12 +13,11 @@ import { TooltipWithCloseActionDemoComponent } from '../tooltip-with-close-actio
 @Component({
     selector: 'app-customization-demo',
     imports: [
-        CommonModule,
-        LightTooltipCustomizedComponent,
-        BootstrapTooltipCustomizedComponent,
-        HtmlContentTooltipCustomizedComponent,
-        TooltipWithCloseActionDemoComponent,
-    ],
+    LightTooltipCustomizedComponent,
+    BootstrapTooltipCustomizedComponent,
+    HtmlContentTooltipCustomizedComponent,
+    TooltipWithCloseActionDemoComponent
+],
     templateUrl: './customization-demo.component.html',
     styleUrl: './customization-demo.component.scss',
     changeDetection: ChangeDetectionStrategy.OnPush
