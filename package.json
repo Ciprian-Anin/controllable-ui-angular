@@ -7,7 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "prettier": "prettier --write '**/*.(ts|html|scss)'"
+    "prettier": "prettier --write '**/*.(ts|html|scss)'",
+    "test:lib": "ng test ngx-tooltip --watch=false && ng test ngx-tooltip --configuration zone --watch=false",
+    "test:demo": "ng test demo --watch=false"
   },
   "private": true,
   "dependencies": {
@@ -23,8 +25,7 @@
     "ngx-markdown": "^22.1.1",
     "prismjs": "^1.30.0",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "zone.js": "~0.15.0"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.1",
@@ -33,6 +34,7 @@
     "jsdom": "^31.2.0",
     "ng-packagr": "^22.3.0",
     "typescript": "~6.0.3",
-    "vitest": "^5.0.0"
+    "vitest": "^5.0.0",
+    "zone.js": "^0.16.4"
   }
 }

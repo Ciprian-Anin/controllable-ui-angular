@@ -1,4 +1,4 @@
-import { Component, ElementRef, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, ElementRef, viewChild } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { MarkdownModule } from 'ngx-markdown';
@@ -45,7 +45,6 @@ import { DemoComponent } from './demo/demo.component';
     StrategyDemoComponent
 ],
     templateUrl: './app.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent {

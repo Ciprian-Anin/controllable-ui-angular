@@ -29,10 +29,22 @@
           "options": {
             "tsConfig": "projects/ngx-tooltip/tsconfig.spec.json",
             "runner": "vitest",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
+            "polyfills": [],
+            "exclude": [
+              "**/*.zone.spec.ts"
             ]
+          },
+          "configurations": {
+            "zone": {
+              "polyfills": [
+                "zone.js",
+                "zone.js/testing"
+              ],
+              "include": [
+                "**/*.zone.spec.ts"
+              ],
+              "exclude": []
+            }
           }
         }
       },
@@ -65,9 +77,7 @@
             "outputPath": "dist/demo",
             "index": "projects/demo/src/index.html",
             "browser": "projects/demo/src/main.ts",
-            "polyfills": [
-              "zone.js"
-            ],
+            "polyfills": [],
             "tsConfig": "projects/demo/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
@@ -122,10 +132,7 @@
                 "projects/demo/src/styles.scss"
               ],
               "scripts": [],
-              "polyfills": [
-                "zone.js",
-                "zone.js/testing"
-              ]
+              "polyfills": []
             }
           },
           "defaultConfiguration": "production"
